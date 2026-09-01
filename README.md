@@ -1,216 +1,124 @@
-# BOIZ Clothing — Premium Streetwear E-Commerce
+# BOIZ Clothing - Premium Streetwear E-Commerce Platform
 
-**Find Your Tribe.** A production-ready fashion e-commerce platform built for Gen Z streetwear culture.
+> **Tagline**: "Find Your Tribe."  
+> **Brand Personality**: Bold, Playful, Streetwear, Minimal, Social-first, Instagram & TikTok aesthetics.  
+> **Target Audience**: Gen Z (18–30 years old)
 
-![Next.js](https://img.shields.io/badge/Next.js-16-black)
-![React](https://img.shields.io/badge/React-19-blue)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-blue)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-38bdf8)
+BOIZ Clothing is a production-ready, high-performance fashion e-commerce website built with a modular domain-driven Express/Node.js backend and a Next.js 15 App Router storefront.
 
-## Features
+---
 
-### Storefront
-- Cinematic hero with GSAP animations & Framer Motion
-- Product catalog with filters, search & voice search
-- Product pages with image gallery, size guide, reviews, FAQs
-- Shopping cart, wishlist, compare products
-- Guest & authenticated checkout
-- Stripe + Razorpay dual payment support
-- Order tracking, returns & exchanges
-- User dashboard with loyalty program
-- PWA-ready, dark/light theme, mobile bottom nav
+## 🚀 Key Features
 
-### Admin Dashboard (`/admin`)
-- Analytics dashboard (revenue, orders, users, inventory)
-- Product CRUD with inventory management
-- Order management (status updates, refunds, CSV export)
-- Coupon management
-- Category & collection management
-- Banner & homepage CMS
-- Site settings (colors, logo, SEO, hero text)
-- Customer management
+* **Gen Z Interactive Storefront**:
+  * **Cinematic Hero**: Video support, marquee tickers, floating product cards, parallax motion.
+  * **Limited Drop Countdown**: Live ticking timer for limited edition drops.
+  * **TikTok / Reels Carousel**: Vertical video fit checks with 1-click shop triggers.
+  * **Shop the Fit**: Buy complete styled streetwear outfits with 1 click.
+  * **AI Features**: AI Outfit Recommender & AI Size & Fit Advisor calculator.
+  * **AR Try-On Fitting Room**: Interactive 3D body mapping canvas preview.
+  * **"Join the Tribe" Rewards**: Gamified loyalty program with Bronze, Silver, Gold, Diamond tiers, referral codes, and point redemption.
+  * **Product Interactivity**: 360-degree product spin viewer, zoom gallery, video tabs, customer reviews with image/video uploads, helpful votes, and wash instructions.
+* **Dual Gateway Checkout**:
+  * **Stripe**: Credit cards, Apple Pay/Google Pay via Stripe Elements.
+  * **Razorpay**: UPI, Netbanking, Cards with HMAC signature verification.
+  * Guest checkout, saved addresses, instant coupon application (`TRIBE10`), order tracking timeline.
+* **Full Admin Dashboard (CMS)**:
+  * Revenue & order analytics charts via Recharts.
+  * Product CRUD with direct Cloudinary media uploads.
+  * Order status management (Pending → Confirmed → Shipped → Delivered → Cancelled → Refunded).
+  * CMS Site Settings editor: Hero titles, brand colors, logo, tagline, SEO metadata.
+  * Printable HTML/PDF invoice generation and CSV exporter for orders and customers.
+* **Domain-Driven Modular Backend (`backend/src/modules/`)**:
+  * Clean separation into `products`, `categories`, `collections`, `orders`, `cart`, `wishlist`, `reviews`, `coupons`, `addresses`, `admin`, `upload`, `payments`, `ai`, `settings`, `users`, and `newsletter`. Each module contains its own routes, controller, service, and repository.
 
-## Tech Stack
+---
 
-| Layer | Technology |
-|-------|-----------|
-| Frontend | Next.js 16, React 19, TypeScript, Tailwind CSS 4 |
-| UI | Shadcn-style components, Framer Motion, GSAP |
-| State | Zustand, TanStack Query |
-| Forms | React Hook Form + Zod |
-| Auth | Clerk (Google, GitHub, Email) |
-| Database | PostgreSQL + Prisma ORM |
-| Payments | Stripe + Razorpay |
-| Storage | Cloudinary |
-| Email | Resend |
+## 🛠️ Tech Stack
 
-## Quick Start
+* **Frontend**: Next.js 15, React 19, TypeScript, Tailwind CSS, Framer Motion, GSAP, Zustand, TanStack Query, Recharts, Lucide Icons, Sonner.
+* **Backend**: Express.js, Node.js, Prisma ORM, TypeScript, Cloudinary, Resend.
+* **Database**: PostgreSQL (Supabase / Local).
+* **Authentication**: Clerk Authentication (Customer & Admin roles).
+* **Payments**: Stripe & Razorpay.
 
-### Prerequisites
-- Node.js 20+
-- PostgreSQL (local Docker or Supabase)
+---
 
-### 1. Clone & Install
+## 📁 Repository Structure
+
+```
+boiz/
+├── backend/                     # Modular Express.js API Server
+│   ├── src/
+│   │   ├── config/              # Prisma, env config
+│   │   ├── middleware/          # Auth, error handling, rate limiting
+│   │   ├── modules/             # Domain-driven modules
+│   │   │   ├── products/        # routes, controller, service, repository
+│   │   │   ├── categories/      # routes, controller, service, repository
+│   │   │   ├── collections/     # routes, controller, service, repository
+│   │   │   ├── orders/          # routes, controller, service, repository
+│   │   │   ├── cart/            # routes, controller, service, repository
+│   │   │   ├── wishlist/        # routes, controller, service, repository
+│   │   │   ├── reviews/         # routes, controller, service, repository
+│   │   │   ├── coupons/         # routes, controller, service, repository
+│   │   │   ├── addresses/       # routes, controller, service, repository
+│   │   │   ├── admin/           # routes, controller, service, repository
+│   │   │   ├── upload/          # routes, controller, service
+│   │   │   ├── payments/        # routes, controller, service (Stripe & Razorpay)
+│   │   │   ├── ai/              # routes, controller, service
+│   │   │   ├── settings/        # routes, controller, service
+│   │   │   ├── users/           # routes, controller, service
+│   │   │   └── newsletter/      # routes, controller, service
+│   │   └── utils/               # Serialization, order numbers, pricing helpers
+│   ├── prisma/                  # Schema definition & seed script
+│   └── Dockerfile
+│
+├── frontend/                    # Next.js 15 Storefront
+│   ├── src/
+│   │   ├── app/                 # App Router pages (shop, products, checkout, admin, etc.)
+│   │   ├── components/          # Reusable UI, home, product, account & layout components
+│   │   ├── store/               # Zustand cart, wishlist, compare & UI state stores
+│   │   └── lib/                 # API client & helpers
+│   └── Dockerfile
+│
+├── docker-compose.yml          # Multi-container orchestration
+└── README.md
+```
+
+---
+
+## ⚡ Quick Start
+
+### 1. Backend Setup
 
 ```bash
+cd backend
 npm install
-```
-
-### 2. Environment Setup
-
-```bash
-cp .env.example .env
-```
-
-Fill in your environment variables (see [Environment Variables](#environment-variables) below).
-
-### 3. Database Setup
-
-**Option A: Docker (recommended for local dev)**
-
-```bash
-docker compose up postgres -d
-```
-
-**Option B: Supabase**
-
-Create a project at [supabase.com](https://supabase.com) and copy the connection string to `DATABASE_URL`.
-
-### 4. Push Schema & Seed
-
-```bash
 npm run db:push
 npm run db:seed
-```
-
-### 5. Run Development Server
-
-```bash
 npm run dev
+# Running on http://localhost:4000
 ```
 
-Open [http://localhost:3000](http://localhost:3000)
-
-## Environment Variables
-
-| Variable | Description |
-|----------|-------------|
-| `DATABASE_URL` | PostgreSQL connection string |
-| `NEXT_PUBLIC_APP_URL` | App URL (http://localhost:3000) |
-| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | Clerk publishable key |
-| `CLERK_SECRET_KEY` | Clerk secret key |
-| `STRIPE_SECRET_KEY` | Stripe secret key |
-| `STRIPE_WEBHOOK_SECRET` | Stripe webhook signing secret |
-| `RAZORPAY_KEY_ID` | Razorpay key ID |
-| `RAZORPAY_KEY_SECRET` | Razorpay key secret |
-| `NEXT_PUBLIC_RAZORPAY_KEY_ID` | Razorpay public key |
-| `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` | Cloudinary cloud name |
-| `CLOUDINARY_API_KEY` | Cloudinary API key |
-| `CLOUDINARY_API_SECRET` | Cloudinary API secret |
-| `RESEND_API_KEY` | Resend email API key |
-
-## Deployment
-
-### Vercel (Frontend)
-
-1. Push to GitHub
-2. Import project in [Vercel](https://vercel.com)
-3. Add all environment variables from `.env.example`
-4. Deploy
-
-### Supabase (Database)
-
-1. Create PostgreSQL project
-2. Set `DATABASE_URL` in Vercel env vars
-3. Run migrations: `npx prisma db push` (from CI or locally against prod URL)
-
-### Railway (Optional Backend)
-
-For background jobs or separate API services, deploy using the included `Dockerfile`.
-
-### Webhook Setup
-
-**Stripe:** Point webhook to `https://yourdomain.com/api/webhooks/stripe`
-- Events: `checkout.session.completed`, `payment_intent.payment_failed`
-
-**Razorpay:** Point webhook to `https://yourdomain.com/api/webhooks/razorpay`
-
-## Admin Access
-
-1. Sign up via Clerk at `/sign-up`
-2. Update your user role in the database:
-
-```sql
-UPDATE "User" SET role = 'ADMIN' WHERE email = 'your@email.com';
-```
-
-Or use Prisma Studio: `npm run db:studio`
-
-## Project Structure
-
-```
-src/
-├── app/                    # Next.js App Router pages
-│   ├── admin/              # Admin dashboard
-│   ├── api/                # API routes & webhooks
-│   ├── products/           # Product detail pages
-│   ├── shop/               # Shop listing
-│   └── checkout/           # Checkout flow
-├── components/
-│   ├── ui/                 # Reusable UI components
-│   ├── layout/             # Header, footer, nav
-│   ├── home/               # Homepage sections
-│   ├── shop/               # Shop components
-│   ├── product/            # Product detail
-│   └── admin/              # Admin components
-├── lib/
-│   ├── actions/            # Server actions
-│   ├── validations/        # Zod schemas
-│   ├── prisma.ts           # Database client
-│   ├── stripe.ts           # Stripe integration
-│   └── razorpay.ts         # Razorpay integration
-├── store/                  # Zustand stores
-└── test/                   # Vitest tests
-prisma/
-├── schema.prisma           # Database schema
-└── seed.ts                 # Seed script
-```
-
-## Scripts
-
-| Command | Description |
-|---------|-------------|
-| `npm run dev` | Start development server |
-| `npm run build` | Production build |
-| `npm run start` | Start production server |
-| `npm run db:push` | Push schema to database |
-| `npm run db:seed` | Seed sample data |
-| `npm run db:studio` | Open Prisma Studio |
-| `npm test` | Run tests |
-
-## Testing
+### 2. Frontend Setup
 
 ```bash
-npm test
+cd frontend
+npm install
+npm run dev
+# Running on http://localhost:3000
 ```
 
-## Docker
+---
 
-Full stack with PostgreSQL:
+## 🚢 Deployment Guidelines
 
-```bash
-docker compose up -d
-```
+### Frontend (Vercel)
+1. Push workspace to GitHub.
+2. Connect `frontend` directory in Vercel Dashboard.
+3. Environment variables: `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`.
 
-## Brand
-
-- **Primary Color:** Blue `#2563EB`
-- **Accent:** Pastel Pink `#F9A8D4`
-- **Background:** Off White `#FAFAF9`
-- **Tagline:** Find Your Tribe.
-
-Replace `/public/logo.svg` with your uploaded BOIZ logo.
-
-## License
-
-Private — BOIZ Clothing © 2026
+### Backend (Railway / Render)
+1. Deploy `backend` directory to Railway or Render.
+2. Environment variables: `DATABASE_URL`, `CLERK_SECRET_KEY`, `STRIPE_SECRET_KEY`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`.
+3. Command: `npm run start`.
